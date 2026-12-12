@@ -10,9 +10,69 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initLazyLoading();
   initSmoothScroll();
+  injectSampleButtons();
   initContactForm();
   initSampleModal();
 });
+
+/* --- Inject Free Sample buttons (if the page has the modal but no trigger) --- */
+function injectSampleButtons() {
+  const modal = document.querySelector('#sample-modal');
+  if (!modal) return;
+  if (document.querySelector('.btn-free-sample, [data-action="sample"]')) return;
+
+  const label = (window.I18N && I18N.current === 'zh') ? '申请免费样品' : 'Request Free Sample';
+  const targets = Array.from(document.querySelectorAll('.module-cta, .module-final-cta-buttons'));
+  if (!targets.length) return;
+
+  targets.forEach(target => {
+    const btn = document.createElement('a');
+    btn.href = '#sample-modal';
+    btn.className = 'btn btn-outline btn-lg btn-free-sample';
+    btn.setAttribute('data-action', 'sample');
+    btn.textContent = label;
+    target.appendChild(btn);
+  });
+}
+
+/* --- Shared real submission helper --- */
+function submitInquiry(endpoint, payload, submitBtn, originalText, successKey, onDone) {
+  fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.json().catch(() => ({})).then(data => ({ ok: res.ok, data })))
+  .then(({ ok, data }) => {
+    if (!ok || data.success === false) {
+      throw new Error(data.error || 'Submission failed');
+    }
+    showToast(I18N.t(successKey), 'success');
+    if (typeof onDone === 'function') onDone();
+  })
+  .catch(err => {
+    console.error('Inquiry submission failed:', err);
+    /* Keep a local copy so the inquiry is not completely lost */
+    try {
+      const key = 'gracehygi_pending_inquiries';
+      const pending = JSON.parse(localStorage.getItem(key) || '[]');
+      pending.push({ endpoint, payload, at: new Date().toISOString() });
+      localStorage.setItem(key, JSON.stringify(pending.slice(-50)));
+    } catch (e) { /* storage unavailable */ }
+    showToast(
+      I18N.current === 'zh'
+        ? '提交失败，请直接发邮件至 gracefuldavid798@gmail.com'
+        : 'Submission failed. Please email us directly at gracefuldavid798@gmail.com',
+      'error'
+    );
+  })
+  .finally(() => {
+    if (submitBtn) {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+}
 
 /* --- Navigation Scroll Effect --- */
 function initNavigation() {
@@ -188,18 +248,24 @@ function initContactForm() {
       return;
     }
 
-    /* Simulate submission (in production, send to server) */
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
     submitBtn.textContent = I18N.current === 'zh' ? '发送中...' : 'Sending...';
     submitBtn.disabled = true;
 
-    setTimeout(() => {
-      showToast(I18N.t('form_success'), 'success');
-      form.reset();
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
-    }, 1500);
+    const company = form.querySelector('#contact-company')?.value.trim() || '';
+    const payload = {
+      name, email, company, country, message,
+      /* Placeholders to satisfy the order API required-field validation */
+      phone: 'Not provided',
+      sizes: ['General inquiry'],
+      topsheet: 'N/A',
+      type: 'contact',
+      source: window.location.pathname,
+      language: I18N.current || 'en'
+    };
+
+    submitInquiry('/api/submit-order', payload, submitBtn, originalText, 'form_success', () => form.reset());
   });
 }
 
@@ -261,13 +327,23 @@ function initSampleModal() {
     submitBtn.textContent = I18N.current === 'zh' ? '提交中...' : 'Submitting...';
     submitBtn.disabled = true;
 
-    setTimeout(() => {
-      showToast(I18N.t('sample_success'), 'success');
+    const payload = {
+      name, email, company, country,
+      product,
+      message: 'Free sample request — ' + product,
+      /* Placeholders to satisfy the order API required-field validation */
+      phone: 'Not provided',
+      sizes: [product],
+      topsheet: 'N/A',
+      type: 'sample',
+      source: window.location.pathname,
+      language: I18N.current || 'en'
+    };
+
+    submitInquiry('/api/submit-order', payload, submitBtn, originalText, 'sample_success', () => {
       form.reset();
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
       closeModal();
-    }, 1500);
+    });
   });
 }
 

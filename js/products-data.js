@@ -16,7 +16,7 @@ const PRODUCT_DATA = {
           name: "Organic Cotton Sanitary Pads",
           image: "product-organic-cotton",
           moq: "50,000pcs/size",
-          certification: "ISO, CE",
+          certification: "ISO 13485",
           size: "150/190/240/285/305/350/410mm"
         },
         {
@@ -24,7 +24,7 @@ const PRODUCT_DATA = {
           name: "Pure Cotton Sanitary Pads",
           image: "product-pure-cotton",
           moq: "50,000pcs/size",
-          certification: "ISO, CE",
+          certification: "ISO 13485",
           size: "150/190/240/285/305/350/410mm"
         },
         {
@@ -32,7 +32,7 @@ const PRODUCT_DATA = {
           name: "Bamboo Fiber Sanitary Pads",
           image: "product-bamboo-fiber",
           moq: "50,000pcs/size",
-          certification: "ISO, CE",
+          certification: "ISO 13485",
           size: "150/190/240/285/305/350/410mm"
         }
       ]
@@ -48,7 +48,7 @@ const PRODUCT_DATA = {
           name: "Super-Absorbent Adult Diapers",
           image: "product-adult-diaper-package",
           moq: "30,000pcs/size",
-          certification: "ISO, CE",
+          certification: "ISO 13485",
           size: "S/M/L/XL"
         }
       ]

@@ -571,11 +571,11 @@ a.p2-card--link:hover {
   font-weight: 600;
   color: var(--color-primary);
 }
-/* Four in-force certificates: centre the row instead of leaving a 5th column empty */
+/* Two in-force certificates (EU conformity + DIN CERTCO): a centred pair */
 #certifications .cert-logo-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
-  max-width: 1060px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
 }

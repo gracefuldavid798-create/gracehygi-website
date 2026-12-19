@@ -215,9 +215,10 @@
   border-top: 1px solid var(--color-border-light);
   border-bottom: 1px solid var(--color-border-light);
 }
+/* Three in-force trust items: one row of three, equal width */
 .v2-trust-inner {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 .v2-trust-item {
   padding: 20px 14px;
@@ -419,11 +420,11 @@
 
 /* ---------- 7. Certifications ---------- */
 .v2-certs .cert-logo-grid { margin-top: 36px; }
-/* Four in-force certificates: centre the row instead of leaving a 5th column empty */
+/* Two in-force certificates (EU conformity + DIN CERTCO): a centred pair */
 #certifications .cert-logo-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
-  max-width: 1060px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -468,9 +469,6 @@
   .v2-factory-grid { grid-template-columns: 1fr; gap: 34px; }
   .v2-product-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .v2-gallery { grid-template-columns: repeat(3, 1fr); }
-  .v2-trust-inner { grid-template-columns: repeat(3, 1fr); }
-  .v2-trust-item { border-left: 0; border-top: 1px solid var(--color-border-light); }
-  .v2-trust-item:nth-child(-n+3) { border-top: 0; }
   #certifications .cert-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 }
 @media (max-width: 820px) {
@@ -481,8 +479,9 @@
 }
 @media (max-width: 560px) {
   .v2-proof { grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
-  .v2-trust-inner { grid-template-columns: repeat(2, 1fr); }
-  .v2-trust-item:nth-child(3) { border-top: 1px solid var(--color-border-light); }
+  .v2-trust-inner { grid-template-columns: 1fr; }
+  .v2-trust-item { border-left: 0; border-top: 1px solid var(--color-border-light); padding: 15px 14px; }
+  .v2-trust-item:first-child { border-top: 0; }
   .v2-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .v2-gallery figcaption { font-size: 0.72rem; padding: 20px 10px 8px; }
   .v2-facts { grid-template-columns: 1fr 1fr; }

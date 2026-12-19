@@ -200,7 +200,7 @@ input[type="file"] { display:none; }
           <div class="form-group"><div class="form-label">规格 — 包装</div><input class="form-input lang-en" data-key-en="spec_packaging_val" value="Custom OEM packaging"><input class="form-input lang-zh" data-key-zh="spec_packaging_val" value="OEM定制包装" style="margin-top:0.3rem;font-size:0.8rem"></div>
           <div class="form-group"><div class="form-label">规格 — MOQ</div><input class="form-input lang-en" data-key-en="spec_moq_val" value="50,000片 pcs per SKU"><input class="form-input lang-zh" data-key-zh="spec_moq_val" value="每SKU 50,000片" style="margin-top:0.3rem;font-size:0.8rem"></div>
           <div class="form-group"><div class="form-label">规格 — 交期</div><input class="form-input lang-en" data-key-en="spec_lead_val" value="25-35天 days"><input class="form-input lang-zh" data-key-zh="spec_lead_val" value="25-35天" style="margin-top:0.3rem;font-size:0.8rem"></div>
-          <div class="form-group"><div class="form-label">规格 — 认证</div><input class="form-input lang-en" data-key-en="spec_cert_val" value="ISO 13485, CE"><input class="form-input lang-zh" data-key-zh="spec_cert_val" value="ISO 13485, CE" style="margin-top:0.3rem;font-size:0.8rem"></div>
+          <div class="form-group"><div class="form-label">规格 — 认证</div><input class="form-input lang-en" data-key-en="spec_cert_val" value="ISO 13485"><input class="form-input lang-zh" data-key-zh="spec_cert_val" value="ISO 13485" style="margin-top:0.3rem;font-size:0.8rem"></div>
         </div>
       </div>
 
@@ -636,14 +636,14 @@ function getDefaultProductData() {
     categories: [
       { id: "sanitary-pads", name: "Sanitary Pads", icon: "🌸", color: "rose",
         products: [
-          { id: "organic-cotton", name: "Organic Cotton Sanitary Pads", image: "product-organic-cotton", moq: "50,000pcs/size", certification: "ISO, CE", size: "150/190/240/285/305/350/410mm" },
-          { id: "pure-cotton", name: "Pure Cotton Sanitary Pads", image: "product-pure-cotton", moq: "50,000pcs/size", certification: "ISO, CE", size: "150/190/240/285/305/350/410mm" },
-          { id: "bamboo-fiber", name: "Bamboo Fiber Sanitary Pads", image: "product-bamboo-fiber", moq: "50,000pcs/size", certification: "ISO, CE", size: "150/190/240/285/305/350/410mm" }
+          { id: "organic-cotton", name: "Organic Cotton Sanitary Pads", image: "product-organic-cotton", moq: "50,000pcs/size", certification: "ISO 13485", size: "150/190/240/285/305/350/410mm" },
+          { id: "pure-cotton", name: "Pure Cotton Sanitary Pads", image: "product-pure-cotton", moq: "50,000pcs/size", certification: "ISO 13485", size: "150/190/240/285/305/350/410mm" },
+          { id: "bamboo-fiber", name: "Bamboo Fiber Sanitary Pads", image: "product-bamboo-fiber", moq: "50,000pcs/size", certification: "ISO 13485", size: "150/190/240/285/305/350/410mm" }
         ]
       },
       { id: "adult-diapers", name: "Adult Diapers", icon: "💙", color: "blue",
         products: [
-          { id: "super-absorbent", name: "Super-Absorbent Adult Diapers", image: "product-adult-diaper-package", moq: "30,000pcs/size", certification: "ISO, CE", size: "S/M/L/XL" }
+          { id: "super-absorbent", name: "Super-Absorbent Adult Diapers", image: "product-adult-diaper-package", moq: "30,000pcs/size", certification: "ISO 13485", size: "S/M/L/XL" }
         ]
       }
     ]
@@ -699,7 +699,7 @@ function renderProductDataEditor(data) {
 function addCategory() {
   if (!productDataEdited) return showToast('请先加载产品数据', 'error');
   var data = JSON.parse(productDataEdited);
-  data.categories.push({ id: 'new-category', name: 'New Category', icon: '📦', color: 'rose', products: [{ id: 'new-product', name: 'New Product', image: 'placeholder', moq: 'TBD', certification: 'ISO, CE', size: 'TBD' }] });
+  data.categories.push({ id: 'new-category', name: 'New Category', icon: '📦', color: 'rose', products: [{ id: 'new-product', name: 'New Product', image: 'placeholder', moq: 'TBD', certification: 'ISO 13485', size: 'TBD' }] });
   productDataEdited = JSON.stringify(data, null, 2);
   renderProductDataEditor(data);
 }
@@ -708,7 +708,7 @@ function addProduct(ci) {
   if (!productDataEdited) return showToast('请先加载产品数据', 'error');
   var data = JSON.parse(productDataEdited);
   if (!data.categories[ci]) return;
-  data.categories[ci].products.push({ id: 'new-product-' + Date.now(), name: 'New Product', image: 'placeholder', moq: 'TBD', certification: 'ISO, CE', size: 'TBD' });
+  data.categories[ci].products.push({ id: 'new-product-' + Date.now(), name: 'New Product', image: 'placeholder', moq: 'TBD', certification: 'ISO 13485', size: 'TBD' });
   productDataEdited = JSON.stringify(data, null, 2);
   renderProductDataEditor(data);
 }
@@ -783,7 +783,7 @@ function buildSEOFields() {
     home: { title: 'OEM Sanitary Pads & Adult Diapers Manufacturer | Graceful International', title_zh: '卫生巾 & 成人纸尿裤 OEM厂家 | 格瑞丝国际', desc: 'Professional OEM/ODM manufacturer of sanitary pads and adult diapers. 400-mu (26.7 ha) factory, 14 automated lines, ISO 13485 certified. Exporting to 30+ countries. Free samples available.', desc_zh: '专业卫生巾和成人纸尿裤OEM/ODM制造商。400亩工厂，14条全自动生产线，ISO 13485认证。出口欧美韩国，免费样品申请。', kw: 'OEM sanitary pads manufacturer, adult diapers factory, feminine hygiene OEM, incontinence products manufacturer, private label sanitary napkins, wholesale adult diapers, hygiene products supplier China', kw_zh: '卫生巾OEM厂家, 成人纸尿裤工厂, 女性卫生用品代工, 失禁用品生产, 卫生巾贴牌, 成人纸尿裤批发, 卫生用品供应商' },
     about_page: { title: 'About Us | Graceful International', title_zh: '关于我们 | 格瑞丝国际', desc: 'Learn about Graceful International (HK) Limited, a professional hygiene products manufacturer since 2018. 400-mu (26.7 ha) factory, 14 automated lines, ISO certified.', desc_zh: '了解格瑞丝国际（香港）股份有限公司，自2018年成立的专业卫生用品制造商。400亩工厂，14条产线，ISO双认证。', kw: 'about Graceful International, hygiene products manufacturer, sanitary pads factory China', kw_zh: '格瑞丝国际, 卫生用品制造商, 卫生巾工厂' },
     factory_page: { title: 'Factory & Production | Graceful International', title_zh: '工厂实力 | 格瑞丝国际', desc: 'Tour our 400-mu (26.7 ha) manufacturing facility in Weifang, Shandong. 14 automated production lines, 300+ professionals, OEM/ODM capabilities.', desc_zh: '参观我们位于山东潍坊的400亩生产基地。14条全自动生产线，300名专业人员，OEM/ODM能力。', kw: 'sanitary pads factory, adult diapers production line, hygiene products manufacturing facility, Weifang factory, China OEM manufacturer', kw_zh: '卫生巾生产工厂, 成人纸尿裤生产线, 卫生用品生产基地, 潍坊工厂, OEM制造商' },
-    quality_page: { title: 'Quality & Certifications | Graceful International', title_zh: '质量认证 | 格瑞丝国际', desc: 'ISO 13485 certified quality management. In-house lab testing, 30-person QC team, rigorous quality control processes.', desc_zh: 'ISO 13485认证质量管理体系。内部实验室检测，30人质检团队，严格质控流程。', kw: 'ISO 13485 quality management, CE marking, FDA registration, hygiene products QC lab', kw_zh: 'ISO 13485认证, CE认证, FDA注册, 质量认证卫生用品, 质检实验室' },
+    quality_page: { title: 'Quality & Certifications | Graceful International', title_zh: '质量认证 | 格瑞丝国际', desc: 'ISO 13485 certified quality management. In-house lab testing, 30-person QC team, rigorous quality control processes.', desc_zh: 'ISO 13485认证质量管理体系。内部实验室检测，30人质检团队，严格质控流程。', kw: 'ISO 13485 quality management, EU conformity, hygiene products QC lab', kw_zh: 'ISO 13485认证, 欧盟合格评定, 质量认证卫生用品, 质检实验室' },
     contact_page: { title: 'Contact Us | Graceful International', title_zh: '联系我们 | 格瑞丝国际', desc: 'Contact Graceful International for OEM/ODM sanitary pads and adult diapers manufacturing. Request quotes, free samples, and partnership inquiries.', desc_zh: '联系格瑞丝国际，获取卫生巾和成人纸尿裤OEM/ODM报价、免费样品和合作咨询。', kw: 'contact hygiene products manufacturer, OEM sanitary pads inquiry, adult diapers supplier contact, Graceful International contact', kw_zh: '联系卫生用品制造商, OEM卫生巾询价, 成人纸尿裤供应商联系, 格瑞丝国际联系方式' },
     product_page_sanitary: { title: 'Sanitary Pads Manufacturing | OEM/ODM Feminine Hygiene Products', title_zh: '卫生巾OEM制造 | 女性卫生用品ODM生产', desc: 'Professional manufacturer of sanitary pads and feminine hygiene products. OEM/ODM services with ISO 13485 certification.', desc_zh: '专业卫生巾及女性卫生用品制造商。提供OEM/ODM服务，ISO 13485认证。', kw: 'sanitary pads, menstrual pads, OEM sanitary napkins, feminine hygiene manufacturer', kw_zh: '卫生巾, 月经垫, OEM卫生巾, 女性卫生用品制造商' },
     product_page_adult: { title: 'Adult Diapers Manufacturing | OEM Incontinence Care Products', title_zh: '成人纸尿裤OEM制造 | 失禁护理用品生产', desc: 'Professional manufacturer of adult diapers and incontinence care products. ISO13485 certified.', desc_zh: '专业成人纸尿裤及失禁护理用品制造商。ISO13485认证。', kw: 'adult diapers, incontinence briefs, OEM adult diaper manufacturer', kw_zh: '成人纸尿裤, 失禁护理, OEM成人纸尿裤生产商' },

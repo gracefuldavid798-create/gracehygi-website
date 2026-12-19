@@ -4,21 +4,31 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-# Remove .html extension
+# Remove .html extension (serve /page from page.html)
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.html -f
 RewriteRule ^(.*)$ $1.html [L]
 
-# Clean URLs for product pages
+# Clean URLs for pages that exist
+RewriteRule ^product$ product.html [L]
 RewriteRule ^products/sanitary-pads$ products/sanitary-pads.html [L]
 RewriteRule ^products/adult-diapers$ products/adult-diapers.html [L]
-RewriteRule ^about$ about.html [L]
-RewriteRule ^factory$ factory.html [L]
+RewriteRule ^oem-diapers$ oem-diapers.html [L]
+RewriteRule ^custom$ custom.html [L]
+RewriteRule ^oem$ oem.html [L]
 RewriteRule ^quality$ quality.html [L]
 RewriteRule ^contact$ contact.html [L]
+RewriteRule ^knowledge-hub$ knowledge-hub.html [L]
+RewriteRule ^stats$ stats.html [L]
+
+# Legacy URLs -> new locations
+RewriteRule ^adult-diapers(\.html)?$ /products/adult-diapers [R=301,L]
+RewriteRule ^sanitary-pads(\.html)?$ /products/sanitary-pads [R=301,L]
+RewriteRule ^about(\.html)?$ / [R=301,L]
+RewriteRule ^factory(\.html)?$ / [R=301,L]
 
 # Cache control for static assets
-<FilesMatch "\.(css|js|jpg|jpeg|png|gif|svg|ico|woff2)$">
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|svg|ico|woff2|webp)$">
   Header set Cache-Control "max-age=2592000, public"
 </FilesMatch>
 

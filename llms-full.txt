@@ -33,10 +33,8 @@ CERTIFICATIONS (see /quality)
 
 On file for specific products, sites and dates:
 1. ISO 13485 — Quality Management Systems for Medical Devices
-2. FDA registration — United States market
-3. EU CE / EU conformity — European market
-4. ECM — EU market
-5. Compostable certification — DIN CERTCO
+2. EU conformity — EU TEST attestation, European market
+3. Compostable certification — DIN CERTCO
 
 Nota bene: only certificates currently in force are published on the website.
 Certificates apply to specific products, sites and dates, and are renewed

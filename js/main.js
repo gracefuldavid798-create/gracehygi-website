@@ -11,9 +11,32 @@ document.addEventListener('DOMContentLoaded', () => {
   initLazyLoading();
   initSmoothScroll();
   injectSampleButtons();
+  initFaq();
   initContactForm();
   initSampleModal();
 });
+
+/* --- FAQ accordion (legacy .faq-item markup; new pages use native <details>) --- */
+function initFaq() {
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    if (!q) return;
+    q.setAttribute('role', 'button');
+    q.setAttribute('tabindex', '0');
+    q.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
+    const toggle = () => {
+      const open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    q.addEventListener('click', toggle);
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+}
 
 /* --- Inject Free Sample buttons (if the page has the modal but no trigger) --- */
 function injectSampleButtons() {
@@ -254,8 +277,13 @@ function initContactForm() {
     submitBtn.disabled = true;
 
     const company = form.querySelector('#contact-company')?.value.trim() || '';
+    const productInterest = form.querySelector('#contact-product')?.value || '';
+    const messageText = productInterest
+      ? message + '\n\nProduct interest: ' + productInterest
+      : message;
     const payload = {
-      name, email, company, country, message,
+      name, email, company, country, message: messageText,
+      product: productInterest || undefined,
       /* Placeholders to satisfy the order API required-field validation */
       phone: 'Not provided',
       sizes: ['General inquiry'],

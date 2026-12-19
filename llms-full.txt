@@ -32,16 +32,16 @@ CERTIFICATIONS (see /quality)
 ================================================================================
 
 On file for specific products, sites and dates:
-1. ISO 9001:2015 — Quality Management Systems
-2. ISO 13485 — Quality Management Systems for Medical Devices
-3. FDA registration — United States market
-4. EU CE / EU conformity — European market
-5. ECM — EU market
-6. Compostable certification — DIN CERTCO
+1. ISO 13485 — Quality Management Systems for Medical Devices
+2. FDA registration — United States market
+3. EU CE / EU conformity — European market
+4. ECM — EU market
+5. Compostable certification — DIN CERTCO
 
-Nota bene: certificates apply to specific products, sites and dates, and are
-renewed periodically. For tenders, customs clearance or supplier audits, request
-the latest certificate version; scope and validity are confirmed in writing.
+Nota bene: only certificates currently in force are published on the website.
+Certificates apply to specific products, sites and dates, and are renewed
+periodically. For tenders, customs clearance or supplier audits, request the
+latest certificate version; scope and validity are confirmed in writing.
 
 ================================================================================
 SANITARY PADS (see /products/sanitary-pads and /custom)

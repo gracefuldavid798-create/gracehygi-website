@@ -416,25 +416,6 @@ a.p2-card--link:hover {
 .p2-faq-a p + p { margin-top: 10px; }
 .p2-faq-a strong { color: var(--color-text); }
 
-/* ---------- Callout ---------- */
-.p2-note {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  max-width: 860px;
-  padding: 15px 20px;
-  background: var(--color-primary-light);
-  border-left: 4px solid var(--color-primary);
-  border-radius: 0 12px 12px 0;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--color-text-secondary);
-}
-.p2-note strong { color: var(--color-primary); }
-.p2-note.is-accent { background: var(--color-accent-light); border-left-color: var(--color-accent); }
-.p2-note.is-accent strong { color: var(--color-accent-hover); }
-.p2-note svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; color: var(--color-accent); }
-
 /* ---------- Stats ---------- */
 .p2-stats {
   display: grid;
@@ -790,21 +771,6 @@ a.p2-card--link:hover {
   line-height: 1.7;
   color: var(--color-text-secondary);
 }
-.oem-builder-hero-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 22px;
-  font-size: 0.88rem;
-  color: var(--color-text-secondary);
-}
-.oem-builder-hero-note a {
-  color: var(--color-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-.oem-builder-hero-note a:hover { text-decoration: underline; }
 
 .oem-form { background: var(--color-bg-primary); }
 .oem-section {

@@ -119,6 +119,7 @@
 
 /* ---------- Two-column variant of the homepage product grid ---------- */
 .v2-product-grid.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v2-product-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---------- Generic layout helpers ---------- */
 .p2-grid { display: grid; gap: 22px; }
@@ -894,6 +895,12 @@ a.p2-card--link:hover {
 .oem-form-error a { color: var(--color-accent-hover); font-weight: 600; }
 
 /* ============================================================
+   Product range page (product.html): all three product lines in
+   one three-column row. The adult diaper panel below the row is
+   text-only (.p2-narrow), so the old 50% media overrides are gone.
+   ============================================================ */
+
+/* ============================================================
    Responsive
    ============================================================ */
 @media (max-width: 1080px) {
@@ -907,6 +914,8 @@ a.p2-card--link:hover {
   .p2-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p2-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #certifications .cert-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .v2-product-grid.is-3 .p2-tags { gap: 6px; }
+  .v2-product-grid.is-3 .p2-tag { padding: 4px 9px; font-size: 0.7rem; }
 }
 
 @media (max-width: 820px) {
@@ -917,7 +926,8 @@ a.p2-card--link:hover {
   .p2-product-media { max-width: 460px; }
   .p2-grid--3 { grid-template-columns: 1fr; }
   .p2-grid--2 { grid-template-columns: 1fr; }
-  .v2-product-grid.is-2 { grid-template-columns: 1fr; }
+  .v2-product-grid.is-2,
+  .v2-product-grid.is-3 { grid-template-columns: 1fr; }
   .p2-specs-grid,
   .p2-specs-grid.is-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p2-specs-grid > .p2-spec:nth-child(3n) { border-right: 1px solid var(--color-border-light); }

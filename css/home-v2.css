@@ -83,6 +83,77 @@
 }
 .floating-inquiry:hover { background: var(--color-accent-hover); }
 
+/* ---------- Right floating contact dock (quote + WhatsApp + email + inquiry) ---------- */
+.side-dock {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  z-index: 997;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 88px;
+  padding: 10px 8px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(31, 78, 95, 0.18);
+}
+.side-dock-quote {
+  display: block;
+  width: 100%;
+  padding: 8px 2px;
+  background: var(--color-accent);
+  color: #fff !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 10px;
+  transition: background var(--transition-fast);
+}
+.side-dock-quote:hover { background: var(--color-accent-hover); }
+.side-dock-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.side-dock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+.side-dock-icon:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+.side-dock-icon svg { width: 18px; height: 18px; }
+.side-dock .floating-inquiry {
+  position: static;
+  right: auto;
+  bottom: auto;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  animation: none;
+}
+
 .footer { background: #14323D; }
 .footer-bottom { border-top-color: rgba(255, 255, 255, 0.12); }
 
@@ -476,6 +547,13 @@
   .v2-product-grid { grid-template-columns: 1fr; }
   .v2-gallery { grid-template-columns: repeat(2, 1fr); }
   .v2-hero-badge { left: 12px; bottom: 14px; }
+  .side-dock { right: 12px; width: 82px; padding: 9px 7px; gap: 7px; }
+  .side-dock-quote { font-size: 0.69rem; padding: 7px 2px; }
+  .side-dock-icons { gap: 7px; }
+  .side-dock-icon { width: 36px; height: 36px; }
+  .side-dock-icon svg { width: 16px; height: 16px; }
+  .side-dock .floating-inquiry { width: 54px; height: 54px; }
+  .side-dock .floating-inquiry svg { width: 22px; height: 22px; }
 }
 @media (max-width: 560px) {
   .v2-proof { grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
@@ -488,4 +566,12 @@
   .v2-hero-actions .btn { width: 100%; justify-content: center; }
   .v2-section-head { margin-bottom: 30px; }
   #certifications .cert-logo-grid { gap: 14px; }
+  .side-dock { right: 10px; width: 76px; padding: 8px 6px; gap: 6px; border-radius: 18px; }
+  .side-dock-quote { font-size: 0.64rem; padding: 7px 1px; border-radius: 9px; }
+  .side-dock-icons { gap: 6px; }
+  .side-dock-icon { width: 32px; height: 32px; }
+  .side-dock-icon svg { width: 15px; height: 15px; }
+  .side-dock .floating-inquiry { width: 48px; height: 48px; }
+  .side-dock .floating-inquiry svg { width: 19px; height: 19px; }
+  .side-dock .floating-inquiry span { font-size: 0.48rem; }
 }

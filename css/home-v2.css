@@ -547,12 +547,12 @@
   .v2-product-grid { grid-template-columns: 1fr; }
   .v2-gallery { grid-template-columns: repeat(2, 1fr); }
   .v2-hero-badge { left: 12px; bottom: 14px; }
-  .side-dock { right: 12px; width: 82px; padding: 9px 7px; gap: 7px; }
-  .side-dock-quote { font-size: 0.69rem; padding: 7px 2px; }
-  .side-dock-icons { gap: 7px; }
-  .side-dock-icon { width: 36px; height: 36px; }
-  .side-dock-icon svg { width: 16px; height: 16px; }
-  .side-dock .floating-inquiry { width: 54px; height: 54px; }
+  .side-dock { right: 12px; width: 84px; padding: 10px 7px; gap: 8px; }
+  .side-dock-quote { font-size: 0.7rem; padding: 8px 2px; }
+  .side-dock-icons { gap: 8px; }
+  .side-dock-icon { width: 38px; height: 38px; }
+  .side-dock-icon svg { width: 17px; height: 17px; }
+  .side-dock .floating-inquiry { width: 56px; height: 56px; }
   .side-dock .floating-inquiry svg { width: 22px; height: 22px; }
 }
 @media (max-width: 560px) {
@@ -566,12 +566,12 @@
   .v2-hero-actions .btn { width: 100%; justify-content: center; }
   .v2-section-head { margin-bottom: 30px; }
   #certifications .cert-logo-grid { gap: 14px; }
-  .side-dock { right: 10px; width: 76px; padding: 8px 6px; gap: 6px; border-radius: 18px; }
-  .side-dock-quote { font-size: 0.64rem; padding: 7px 1px; border-radius: 9px; }
-  .side-dock-icons { gap: 6px; }
-  .side-dock-icon { width: 32px; height: 32px; }
-  .side-dock-icon svg { width: 15px; height: 15px; }
-  .side-dock .floating-inquiry { width: 48px; height: 48px; }
-  .side-dock .floating-inquiry svg { width: 19px; height: 19px; }
-  .side-dock .floating-inquiry span { font-size: 0.48rem; }
+  .side-dock { right: 10px; width: 86px; padding: 10px 8px; gap: 9px; border-radius: 20px; }
+  .side-dock-quote { font-size: 0.66rem; padding: 9px 2px; border-radius: 10px; }
+  .side-dock-icons { gap: 9px; }
+  .side-dock-icon { width: 40px; height: 40px; }
+  .side-dock-icon svg { width: 18px; height: 18px; }
+  .side-dock .floating-inquiry { width: 54px; height: 54px; }
+  .side-dock .floating-inquiry svg { width: 21px; height: 21px; }
+  .side-dock .floating-inquiry span { font-size: 0.5rem; }
 }

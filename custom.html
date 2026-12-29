@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQCCCPKV3W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQCCCPKV3W');
+  </script>
+  <script src="js/analytics.js?v=20261229"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1F4E5F">
   <meta name="description" content="Build your custom sanitary pad in 7 steps: size, functional chip, close-to-skin layer, wrapper film, display and packaging. Get a quote.">
@@ -721,7 +731,7 @@
 
   <button class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>
   <script src="js/i18n.js?v=20260724"></script>
-  <script src="js/main.js?v=20261219"></script>
+  <script src="js/main.js?v=20261229"></script>
   <script>
   // ============================================================
   // Custom Form Interaction Logic
@@ -820,6 +830,7 @@
       .then(function(res) { return res.json(); })
       .then(function(result) {
         if (result.success) {
+          if (typeof window.ghTrack === 'function') window.ghTrack('generate_lead', { form_type: 'custom_oem' });
           document.getElementById('customForm').style.display = 'none';
           document.getElementById('customSuccess').style.display = 'block';
           document.getElementById('customSuccess').scrollIntoView({ behavior: 'smooth' });

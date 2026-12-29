@@ -71,6 +71,9 @@ function submitInquiry(endpoint, payload, submitBtn, originalText, successKey, o
       throw new Error(data.error || 'Submission failed');
     }
     showToast(I18N.t(successKey), 'success');
+    if (typeof window.ghTrack === 'function') {
+      window.ghTrack('generate_lead', { form_type: payload.type || 'inquiry' });
+    }
     if (typeof onDone === 'function') onDone();
   })
   .catch(err => {

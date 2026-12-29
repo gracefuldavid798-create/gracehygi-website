@@ -77,82 +77,95 @@
 .nav-cta:hover { background: var(--color-accent-hover); }
 .nav-contact-icon:hover { color: var(--color-accent); background: var(--color-accent-light); }
 
-.floating-inquiry {
-  background: var(--color-accent);
-  box-shadow: 0 8px 22px rgba(194, 98, 47, 0.35);
-}
-.floating-inquiry:hover { background: var(--color-accent-hover); }
-
-/* ---------- Right floating contact dock (quote + WhatsApp + email + inquiry) ---------- */
+/* ---------- Right vertical contact rail (graceboro.com style: dark rail, slide-out labels) ---------- */
 .side-dock {
   position: fixed;
-  right: 20px;
+  right: 0;
   top: 50%;
   bottom: auto;
   transform: translateY(-50%);
   z-index: 997;
+  opacity: 0.94;
+  transition: opacity 0.25s ease;
+}
+.side-dock:hover { opacity: 1; }
+.side-dock-track {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 88px;
-  padding: 10px 8px;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: 22px;
-  box-shadow: 0 14px 36px rgba(31, 78, 95, 0.18);
+  gap: 2px;
+  padding: 8px 0;
+  background: var(--color-primary);
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  box-shadow: -4px 4px 20px rgba(31, 78, 95, 0.24);
 }
-.side-dock-quote {
-  display: block;
-  width: 100%;
-  padding: 8px 2px;
-  background: var(--color-accent);
-  color: #fff !important;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
+.side-dock-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  color: rgba(255, 255, 255, 0.76);
   text-decoration: none;
   white-space: nowrap;
-  border-radius: 10px;
-  transition: background var(--transition-fast);
+  overflow: hidden;
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease, padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.side-dock-quote:hover { background: var(--color-accent-hover); }
-.side-dock-icons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.side-dock-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--brand-color, var(--color-accent));
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.side-dock-item:hover,
+.side-dock-item:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  padding-right: 18px;
+}
+.side-dock-item:hover::before,
+.side-dock-item:focus-visible::before { transform: scaleY(1); }
 .side-dock-icon {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  width: 32px;
+  height: 32px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 }
-.side-dock-icon:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-  background: var(--color-accent-light);
+.side-dock-icon svg { width: 20px; height: 20px; display: block; }
+.side-dock-item:hover .side-dock-icon,
+.side-dock-item:focus-visible .side-dock-icon {
+  color: var(--brand-color, #fff);
+  transform: scale(1.15);
 }
-.side-dock-icon svg { width: 18px; height: 18px; }
-.side-dock .floating-inquiry {
-  position: static;
-  right: auto;
-  bottom: auto;
-  width: 60px;
-  height: 60px;
-  flex-shrink: 0;
-  animation: none;
+.side-dock-label {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease 0.05s, margin-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.side-dock-item:hover .side-dock-label,
+.side-dock-item:focus-visible .side-dock-label {
+  max-width: 140px;
+  margin-left: 10px;
+  opacity: 1;
+}
+.side-dock-item--quote { --brand-color: #F2995C; }
+.side-dock-item--wa { --brand-color: #25D366; }
+.side-dock-item--email { --brand-color: #8FC1D4; }
+.side-dock-item--inquiry { --brand-color: #F2995C; }
 
 .footer { background: #14323D; }
 .footer-bottom { border-top-color: rgba(255, 255, 255, 0.12); }
@@ -197,15 +210,6 @@
   grid-template-columns: 1.05fr 0.95fr;
   gap: 56px;
   align-items: center;
-}
-.v2-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 18px;
 }
 .v2-hero-title {
   font-size: clamp(2.05rem, 3.6vw, 3rem);
@@ -547,13 +551,14 @@
   .v2-product-grid { grid-template-columns: 1fr; }
   .v2-gallery { grid-template-columns: repeat(2, 1fr); }
   .v2-hero-badge { left: 12px; bottom: 14px; }
-  .side-dock { right: 12px; width: 84px; padding: 10px 7px; gap: 8px; }
-  .side-dock-quote { font-size: 0.7rem; padding: 8px 2px; }
-  .side-dock-icons { gap: 8px; }
-  .side-dock-icon { width: 38px; height: 38px; }
-  .side-dock-icon svg { width: 17px; height: 17px; }
-  .side-dock .floating-inquiry { width: 56px; height: 56px; }
-  .side-dock .floating-inquiry svg { width: 22px; height: 22px; }
+  .side-dock { right: 10px; }
+  .side-dock-track { gap: 0; padding: 4px; border-radius: 24px; box-shadow: -2px 4px 16px rgba(31, 78, 95, 0.22); }
+  .side-dock-item { padding: 8px; }
+  .side-dock-item:hover, .side-dock-item:focus-visible { padding-right: 8px; }
+  .side-dock-item:hover .side-dock-label, .side-dock-item:focus-visible .side-dock-label { max-width: 0; margin-left: 0; opacity: 0; }
+  .side-dock-item:hover .side-dock-icon, .side-dock-item:focus-visible .side-dock-icon { transform: scale(1.08); }
+  .side-dock-icon { width: 30px; height: 30px; }
+  .side-dock-icon svg { width: 19px; height: 19px; }
 }
 @media (max-width: 560px) {
   .v2-proof { grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
@@ -566,12 +571,8 @@
   .v2-hero-actions .btn { width: 100%; justify-content: center; }
   .v2-section-head { margin-bottom: 30px; }
   #certifications .cert-logo-grid { gap: 14px; }
-  .side-dock { right: 10px; width: 86px; padding: 10px 8px; gap: 9px; border-radius: 20px; }
-  .side-dock-quote { font-size: 0.66rem; padding: 9px 2px; border-radius: 10px; }
-  .side-dock-icons { gap: 9px; }
-  .side-dock-icon { width: 40px; height: 40px; }
+  .side-dock { right: 8px; }
+  .side-dock-item { padding: 8px; }
+  .side-dock-icon { width: 28px; height: 28px; }
   .side-dock-icon svg { width: 18px; height: 18px; }
-  .side-dock .floating-inquiry { width: 54px; height: 54px; }
-  .side-dock .floating-inquiry svg { width: 21px; height: 21px; }
-  .side-dock .floating-inquiry span { font-size: 0.5rem; }
 }

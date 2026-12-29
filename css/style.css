@@ -184,20 +184,6 @@ h2 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); }
 h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); }
 h4 { font-size: 1.125rem; }
 
-.section-label {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: var(--space-md);
-}
-
-.section-label.blue {
-  color: var(--color-blue-text);
-}
-
 .section-title {
   margin-bottom: var(--space-lg);
 }

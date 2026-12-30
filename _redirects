@@ -1,0 +1,3 @@
+# Legacy product URLs -> current product pages (server-side 301)
+/adult-diapers /products/adult-diapers 301
+/sanitary-pads /products/sanitary-pads 301

@@ -2525,11 +2525,14 @@ html[dir="rtl"] .nav-links { flex-direction: row-reverse; }
   position: fixed;
   bottom: var(--space-xl);
   left: 50%;
+  max-width: calc(100vw - 2rem);
   transform: translateX(-50%) translateY(100px);
   padding: 0.875rem 1.5rem;
   border-radius: 100px;
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
   color: var(--color-white);
   z-index: 3000;
   transition: transform var(--transition-base);

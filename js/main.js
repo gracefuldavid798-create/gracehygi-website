@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaq();
   initContactForm();
   initSampleModal();
+  initDockEmailCopy();
 });
 
 /* --- FAQ accordion (legacy .faq-item markup; new pages use native <details>) --- */
@@ -297,6 +298,45 @@ function initContactForm() {
     };
 
     submitInquiry('/api/submit-order', payload, submitBtn, originalText, 'form_success', () => form.reset());
+  });
+}
+
+/* --- Side-dock Email: copy address and confirm, while mailto: still fires --- */
+function initDockEmailCopy() {
+  const email = 'gracefuldavid798@gmail.com';
+  const isZh = () => window.I18N && I18N.current === 'zh';
+  const copiedMsg = () => (isZh() ? '邮箱已复制：' : 'Email copied: ') + email;
+  const manualMsg = () => (isZh() ? '邮箱：' : 'Email: ') + email;
+
+  function legacyCopy() {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  document.querySelectorAll('.side-dock-item--email').forEach(link => {
+    link.addEventListener('click', () => {
+      /* Do not preventDefault: the browser still hands off to the mail client */
+      const fallback = () => showToast(legacyCopy() ? copiedMsg() : manualMsg(), 'success');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          () => showToast(copiedMsg(), 'success'),
+          fallback
+        );
+      } else {
+        fallback();
+      }
+    });
   });
 }
 

@@ -1,31 +1,33 @@
 /* ============================================================
    GraceHygi — Home v2 styles (2026-12)
    Loaded ONLY on index.html, after style.css
-   Palette: deep teal #1F4E5F + warm orange #C2622F
+   Palette: deep cobalt #1F4FA8 + sky blue #1B76C2
    ============================================================ */
 
 :root {
   /* Neutral */
-  --color-off-white: #FAFBFB;
-  --color-light-gray: #F6F8FA;
-  --color-border: #E4E9ED;
-  --color-border-light: #EEF2F5;
+  --color-off-white: #FAFBFD;
+  --color-light-gray: #F4F7FB;
+  --color-border: #E2E8F1;
+  --color-border-light: #EDF2F8;
   --color-text: #1A1F24;
   --color-text-secondary: #55626C;
   --color-text-muted: #8A949C;
 
   /* Brand */
-  --color-primary: #1F4E5F;
-  --color-primary-hover: #173D4B;
-  --color-primary-dark: #143845;
-  --color-primary-light: #E9F0F3;
-  --color-accent: #C2622F;
-  --color-accent-hover: #A85426;
-  --color-accent-light: #F7ECE5;
+  --color-primary: #1F4FA8;
+  --color-primary-hover: #18418C;
+  --color-primary-dark: #12336F;
+  --color-primary-light: #EAF1FB;
+  --color-accent: #1B76C2;
+  --color-accent-hover: #1665A9;
+  --color-accent-light: #E7F3FC;
+  --color-pink: #F48FB1;
+  --color-pink-light: #FDEEF4;
 
   /* Surfaces */
   --color-bg-primary: #ffffff;
-  --color-bg-secondary: #F6F8FA;
+  --color-bg-secondary: #F4F7FB;
 }
 
 /* ---------- Global button polish ---------- */
@@ -35,7 +37,7 @@
 }
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 8px 25px rgba(194, 98, 47, 0.28);
+  box-shadow: 0 8px 25px rgba(27, 118, 194, 0.28);
 }
 .btn-outline {
   border-color: var(--color-primary);
@@ -97,7 +99,7 @@
   background: var(--color-primary);
   border-radius: 12px 0 0 12px;
   overflow: hidden;
-  box-shadow: -4px 4px 20px rgba(31, 78, 95, 0.24);
+  box-shadow: -4px 4px 20px rgba(31, 79, 168, 0.24);
 }
 .side-dock-item {
   position: relative;
@@ -162,12 +164,12 @@
   margin-left: 10px;
   opacity: 1;
 }
-.side-dock-item--quote { --brand-color: #F2995C; }
+.side-dock-item--quote { --brand-color: #F48FB1; }
 .side-dock-item--wa { --brand-color: #25D366; }
-.side-dock-item--email { --brand-color: #8FC1D4; }
-.side-dock-item--inquiry { --brand-color: #F2995C; }
+.side-dock-item--email { --brand-color: #8FC6F2; }
+.side-dock-item--inquiry { --brand-color: #F48FB1; }
 
-.footer { background: #14323D; }
+.footer { background: #0E2550; }
 .footer-bottom { border-top-color: rgba(255, 255, 255, 0.12); }
 
 /* ---------- Shared section helpers ---------- */
@@ -203,7 +205,7 @@
 /* ---------- 1. Hero ---------- */
 .v2-hero {
   padding: calc(var(--nav-height) + 64px) 0 68px;
-  background: linear-gradient(180deg, #F2F7F8 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #F2F7FD 0%, #FFFFFF 100%);
 }
 .v2-hero-grid {
   display: grid;
@@ -266,7 +268,7 @@
   height: auto;
   border-radius: var(--radius-xl);
   display: block;
-  box-shadow: 0 24px 60px rgba(31, 78, 95, 0.16);
+  box-shadow: 0 24px 60px rgba(31, 79, 168, 0.16);
 }
 .v2-hero-badge {
   position: absolute;
@@ -337,8 +339,8 @@
 }
 .v2-product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 44px rgba(31, 78, 95, 0.12);
-  border-color: #CBD9DF;
+  box-shadow: 0 18px 44px rgba(31, 79, 168, 0.12);
+  border-color: #C9D8EE;
 }
 .v2-product-media {
   aspect-ratio: 1 / 1;
@@ -451,8 +453,8 @@
   margin: 0 0 34px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(31, 78, 95, 0.13);
-  background: #0e1c22;
+  box-shadow: 0 20px 50px rgba(31, 79, 168, 0.13);
+  background: #0A1B3A;
 }
 .v2-video video {
   display: block;
@@ -511,7 +513,7 @@
 }
 .module-final-cta .section-title { color: #fff; }
 .module-final-cta .section-desc { color: rgba(255, 255, 255, 0.86); }
-/* Warm-orange primary CTA on the dark teal band */
+/* Sky-blue primary CTA on the deep cobalt band */
 .module-final-cta .btn-primary {
   background: var(--color-accent);
   color: #fff;
@@ -552,7 +554,7 @@
   .v2-gallery { grid-template-columns: repeat(2, 1fr); }
   .v2-hero-badge { left: 12px; bottom: 14px; }
   .side-dock { right: 10px; }
-  .side-dock-track { gap: 0; padding: 4px; border-radius: 24px; box-shadow: -2px 4px 16px rgba(31, 78, 95, 0.22); }
+  .side-dock-track { gap: 0; padding: 4px; border-radius: 24px; box-shadow: -2px 4px 16px rgba(31, 79, 168, 0.22); }
   .side-dock-item { padding: 8px; }
   .side-dock-item:hover, .side-dock-item:focus-visible { padding-right: 8px; }
   .side-dock-item:hover .side-dock-label, .side-dock-item:focus-visible .side-dock-label { max-width: 0; margin-left: 0; opacity: 0; }

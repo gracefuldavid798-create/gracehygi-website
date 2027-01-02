@@ -538,8 +538,6 @@
 @media (max-width: 1080px) {
   .nav-cta { display: none; }
   .nav-logo { font-size: 1.15rem; }
-  .nav-links { gap: var(--space-xl); }
-  .nav-links a { font-size: 0.9375rem; }
   .v2-hero-grid { grid-template-columns: 1fr; gap: 38px; }
   .v2-hero { padding: calc(var(--nav-height) + 40px) 0 46px; }
   .v2-hero-media { max-width: 720px; }

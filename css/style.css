@@ -333,6 +333,16 @@ h4 { font-size: 1.125rem; }
   letter-spacing: -0.01em;
 }
 
+.nav-logo {
+  flex-shrink: 0;
+}
+.nav-logo img {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: none;
+}
+
 .nav-logo .brand-zh {
   font-size: 0.75rem;
   font-weight: 400;
@@ -2931,6 +2941,40 @@ html[dir="rtl"] .nav-links { flex-direction: row-reverse; }
   }
 }
 
+/* --- Nav lockup responsive --- */
+@media (max-width: 1080px) {
+  .nav-logo img { height: 38px; }
+}
+@media (min-width: 921px) and (max-width: 1080px) {
+  .nav-links { gap: 0.8rem; }
+  .nav-links a { font-size: 0.85rem; }
+}
+@media (max-width: 920px) {
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    flex-direction: column;
+    padding: var(--space-xl);
+    gap: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+    z-index: 999;
+  }
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav-links a { font-size: 1.0625rem; }
+  .nav-toggle { display: flex; }
+}
+
 @media (max-width: 768px) {
   :root {
     --space-5xl: 4rem;
@@ -3115,6 +3159,7 @@ html[dir="rtl"] .nav-links { flex-direction: row-reverse; }
   .step-number { left: -44px; width: 36px; height: 36px; font-size: 0.8125rem; }
 
   /* Mobile nav */
+  .nav-logo img { height: 38px; }
   .nav-links {
     position: fixed;
     top: var(--nav-height);
@@ -3201,6 +3246,7 @@ html[dir="rtl"] .nav-links { flex-direction: row-reverse; }
   .container {
     padding: 0 var(--space-lg);
   }
+  .nav-logo img { height: 34px; }
 
   /* New modules: small-screen tweaks */
   .module-cta .btn {
